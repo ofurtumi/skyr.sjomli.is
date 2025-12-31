@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nammi Namm</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevents scrollbars */
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+        }
+
+        h1 {
+            font-size: 5rem;
+            color: #5492bd;
+            text-shadow: 3px 3px 0px #93beda, 5px 5px 0px #93beda;
+            z-index: 10; /* Keeps text in front of falling items */
+            user-select: none;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>nammi namm</h1>
+
+    <script>
+        function createSkyr() {
+            const skyr = document.createElement('img');
+            skyr.classList.add('falling-item');
+            
+	    skyr.setAttribute('src', './skyr.png')
+	    skyr.setAttribute('width', '40')
+            
+            skyr.style.left = Math.random() * 100 + "vw";
+            
+            const duration = Math.random() * 3 + 2;
+            skyr.style.animationDuration = duration + "s";
+            
+            document.body.appendChild(skyr);
+
+            setTimeout(() => {
+                skyr.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createSkyr, 300);
+    </script>
+</body>
+</html>
